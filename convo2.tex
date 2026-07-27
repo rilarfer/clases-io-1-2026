@@ -1,0 +1,233 @@
+\documentclass[11pt,paper=a4,answers, addpoints]{exam}
+\usepackage{graphicx,lastpage,comment}
+\usepackage{upgreek}
+\usepackage{censor}
+\censorruledepth=-.2ex
+\censorruleheight=.1ex
+\hyphenpenalty 10000
+\usepackage[paperheight=10.5in,paperwidth=8.27in,bindingoffset=0in,left=0.8in,right=1in, top=1.3in,bottom=1in,headsep=.5\baselineskip]{geometry}
+\flushbottom
+\usepackage[normalem]{ulem}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\renewcommand\ULthickness{2pt} %%---> For changing thickness of underline
+\setlength\ULdepth{1.5ex}%\maxdimen ---> For changing depth of underline
+\renewcommand{\baselinestretch}{1}
+\pagestyle{empty}
+
+\pagestyle{headandfoot}
+\headrule
+\newcommand{\continuedmessage}{%
+  \ifcontinuation{\footnotesize Pregunta \ContinuedQuestion\ continua\ldots}{}%
+}
+\runningheader{\footnotesize Segunda Convocatoria}
+{\footnotesize Investigación de Operaciones I}
+{\footnotesize Página \thepage\ de \numpages}
+\footrule
+\footer{\footnotesize }
+{}
+{\ifincomplete{\footnotesize Pregunta \IncompleteQuestion\ continua en la siguiente página \ldots}
+  {\iflastpage{\footnotesize Final del examen}{\footnotesize Por favor vea la siguiente página\ldots}}}
+\usepackage{amsfonts,amsmath}
+\usepackage{cleveref}
+\crefname{figure}{figure}{figures}
+\crefname{question}{question}{questions}
+\renewcommand\thequestion{\arabic{question}}
+\renewcommand{\questionlabel}{\thequestion)}
+\renewcommand{\questionshook}{%
+  \setlength{\leftmargin}{0pt}%
+  \setlength{\labelwidth}{-\labelsep}%
+}
+\usepackage{amsmath}
+\decimalpoint
+\nopointsinmargin
+\pointpoints{Punto}{Punto}
+
+\marginpointname{\points}
+\pointformat{\boldmath\themarginpoints}
+\bracketedpoints
+\usepackage{quoting,xparse}
+
+\pointpoints{punto}{puntos}
+\bonuspointpoints{punto extra}{puntos extra}
+ 
+\totalformat{Pregunta \thequestion: \totalpoints puntos}
+ 
+\hqword{Pregunta}
+\hpgword{Página}
+\hpword{Puntos}
+\hsword{Puntos obtenidos}
+\htword{Total}
+\usepackage{circuitikz}
+\usepackage{color}
+\usepackage{pgfplots,graphicx}
+
+\usepackage{mathrsfs}
+\newcommand{\Laplace}[1]{\ensuremath{\mathscr{L}{\left\lbrace #1\right\rbrace}}}
+\newcommand{\InvLap}[1]{\ensuremath{\mathscr{L}^{-1}{\left\lbrace #1\right\rbrace}}}
+
+\usepackage{background}
+
+% Configuración del fondo
+\backgroundsetup{
+  scale=1,  % Escala del PDF
+  color=black,  % Color (puedes usar transparente si es un PDF a color)
+  opacity=1,  % Opacidad (1 es opaco, 0 es transparente)
+  angle=0,  % Ángulo del PDF
+  pages=all,  % Aplicar a todas las páginas
+  position=current page.south west,  % Posición del PDF
+  nodeanchor=south west,
+  vshift=0mm,  % Desplazamiento vertical
+  hshift=0mm,  % Desplazamiento horizontal
+  contents={\includegraphics[width=\paperwidth,height=\paperheight]{fondo.pdf}} % PDF de fondo
+}
+
+\begin{document}
+%\printanswers
+\noprintanswers
+%\shadedsolutions
+%\fillwithdottedlines
+\shorthandoff{<>}
+\thispagestyle{empty}
+\begin{center}
+    \textit{\textbf{Examen de Segunda Convocatoria}}
+\end{center}
+\noindent
+\vspace{-.1cm}
+\begin{minipage}[t]{.6\textwidth}%
+  {\bfseries Nombres}: \makebox[.75\textwidth]{\hrulefill} \par
+  {\bfseries Apellidos}: \makebox[.75\textwidth]{\hrulefill} \par
+  {\bfseries Docente}: Ricardo Largaespada
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{.4\textwidth}%
+  {\bfseries Curso}: Investigación de Operaciones I \par
+  {\bfseries Fecha}: \makebox[.6\textwidth]{\hrulefill} \par
+  {\bfseries Grupo:} 
+  \vspace{1ex}
+\end{minipage}    \hfill
+  \rule{\textwidth}{1pt}
+\begin{comment}
+\noindent\underline{\sc Instrucciones a estudiantes}
+\vspace{5mm}
+\begin{enumerate}
+\item Este examen contiene {\bf CINCO (5)} preguntas.
+\item Puedes utilizar calculadora. Sin embargo, debes de escribir sistemáticamente los pasos del trabajo.
+\item Entrega todo el trabajo adicional en páginas rotuladas.
+\end{enumerate}
+
+\begin{center}
+\textbf{Tabla (para uso EXCLUSIVO del profesor)}\\
+\addpoints
+\combinedgradetable[v][questions]
+\end{center}
+	
+\noindent
+\rule[1ex]{\textwidth}{1pt}
+\end{comment}
+
+\begin{questions}
+
+\titledquestion{Método Gráfico}[20]
+
+Una pequeña fábrica produce dos tipos de productos, \(A\) y \(B\). Cada unidad de \(A\) y \(B\) requiere tiempo en los departamentos de Corte y Ensamblaje, y genera una cierta ganancia. La información se resume así:
+
+\begin{itemize}
+    \item Ganancia por unidad: \(A\) genera 60 unidades monetarias y \(B\) genera 40 unidades monetarias.
+    \item Restricción de Corte: \(4A + 2B \leq 80\) (horas disponibles).
+    \item Restricción de Ensamblaje: \(2A + 5B \leq 100\) (horas disponibles).
+    \item No negatividad: \(A, B \geq 0\).
+\end{itemize}
+
+Resuelve:
+\begin{enumerate}
+    \item Escribe el modelo de programación lineal (variables, función objetivo y restricciones).
+    \item Representa gráficamente el conjunto factible.
+    \item Determina la solución óptima \((A^\ast,B^\ast)\) y el valor máximo de \(Z\).
+    \item Interpreta la solución en el contexto del problema.
+\end{enumerate}
+
+\titledquestion{Programación Lineal - Método Tabular}[20]
+
+Una empresa elabora tres productos: jugo enlatado (\(J\)), bebida embotellada (\(B\)) y concentrado (\(C\)). Se desea maximizar la ganancia total. Cada uno requiere recursos de producción y horas de mano de obra, con las siguientes características:
+
+\begin{itemize}
+    \item Ganancias unitarias: \(Z = 25J + 45B + 40C\).
+    \item Restricción de producción (capacidad de planta): \(J + 2B + C \leq 150\).
+    \item Restricción de mano de obra (horas disponibles): \(    2J + B + 3C \leq 180\).
+    \item No negatividad: \(    J, B, C \geq 0\).
+\end{itemize}
+
+\begin{enumerate}
+    \item Escribe el modelo en forma estándar, introduciendo las variables de holgura necesarias.
+    \item Plantea la primera tabla del método simplex (método tabular) indicando la función objetivo y las restricciones.
+    \item Desarrolla las iteraciones del método simplex hasta encontrar la solución óptima, mostrando claramente las variables que entran y salen de la base.
+    \item Indica la solución óptima y la ganancia máxima.
+\end{enumerate}
+
+\titledquestion{Dualidad - Interpretación Económica}[20]
+
+Una planta produce dos artículos industriales, \(X\) y \(Y\). Cada uno requiere dos recursos: horas de mano de obra calificada y toneladas de materia prima. La información es la siguiente:
+
+\begin{itemize}
+    \item Beneficio unitario: \(\text{Maximizar } Z = 3000X + 5000Y\).
+    \item Restricción de mano de obra (en cientos de horas): \(4X + 2Y \leq 40\).
+    \item Restricción de materia prima (en toneladas): \(3X + 5Y \leq 45\).
+    \item No negatividad: \(    X, Y \geq 0\).
+\end{itemize}
+
+\begin{enumerate}
+    \item Plantea el problema dual asociado a este modelo de maximización.
+    \item Resuelve el problema dual (por ejemplo, usando un método gráfico o sistema de ecuaciones) y determina los valores óptimos de las variables duales.
+    \item Interpreta económicamente las variables duales como precios sombra de los recursos de mano de obra y materia prima.
+    \item Explica la relación entre el valor óptimo del primal y el valor óptimo del dual.
+\end{enumerate}
+
+\titledquestion{Problema de Transporte (Balanceado)}[20]
+
+Una empresa cuenta con tres plantas de producción \(A, B, C\) y tres centros de distribución \(X, Y, Z\). Las ofertas de cada planta y las demandas de cada centro están balanceadas. Los costos unitarios de transporte (en unidades monetarias) se muestran en la siguiente tabla:
+
+\[
+\begin{array}{c|c c c c}
+ & X & Y & Z & \text{Oferta} \\
+\hline
+A & 6 & 8 & 10 & 25 \\
+B & 7 & 11 & 8 & 35 \\
+C & 4 & 5 & 12 & 20 \\
+\hline
+\text{Demanda} & 15 & 30 & 35 &
+\end{array}
+\]
+
+\begin{parts}
+    \part[8] Obtén una solución básica factible inicial utilizando el método de la \textbf{Esquina Noroeste}. Muestra la tabla con las cantidades asignadas y verifica que se satisfacen las ofertas y demandas.
+    \part[12] A partir de la solución inicial, utiliza un método de optimización de transporte (por ejemplo, método de los multiplicadores MODI o método stepping-stone) para encontrar la solución óptima. Indica:
+    \begin{itemize}
+        \item Las celdas básicas en la solución óptima.
+        \item El costo total mínimo de transporte.
+    \end{itemize}
+\end{parts}
+
+\titledquestion{Asignación (Método Húngaro)}[20]
+
+Una empresa debe asignar cuatro técnicos \(A, B, C, D\) a cuatro proyectos \(1, 2, 3, 4\). Cada técnico puede realizar exactamente un proyecto y cada proyecto debe ser realizado por un solo técnico. Los costos estimados (en unidades monetarias) se presentan en la siguiente matriz:
+
+\[
+\begin{array}{c|c c c c}
+ & \text{Proyecto 1} & \text{Proyecto 2} & \text{Proyecto 3} & \text{Proyecto 4} \\
+\hline
+A & 9 & 2 & 7 & 8 \\
+B & 6 & 4 & 3 & 7 \\
+C & 5 & 8 & 1 & 8 \\
+D & 7 & 6 & 9 & 4
+\end{array}
+\]
+
+\begin{parts}
+    \part[14] Aplica el \textbf{método de asignación} (algoritmo de Húngaro) para determinar la asignación óptima de técnicos a proyectos. Muestra los pasos principales del procedimiento (restas por filas, columnas, cubrimiento de ceros, etc.).
+    \part[6] Indica la asignación óptima final y el \textbf{costo mínimo total} asociado.
+\end{parts}
+
+\end{questions}
+
+\end{document}

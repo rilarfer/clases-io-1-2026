@@ -1,0 +1,199 @@
+\documentclass[11pt,paper=letter,answers, addpoints]{exam}
+\usepackage{graphicx,lastpage,comment}
+\usepackage{upgreek}
+\usepackage{censor}
+\censorruledepth=-.2ex
+\censorruleheight=.1ex
+\hyphenpenalty 10000
+\usepackage[paperheight=10.5in,paperwidth=8.27in,bindingoffset=0in,left=0.8in,right=1in, top=1.3in,bottom=1in,headsep=.5\baselineskip]{geometry}
+\flushbottom
+\usepackage[normalem]{ulem}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\renewcommand\ULthickness{2pt} %%---> For changing thickness of underline
+\setlength\ULdepth{1.5ex}%\maxdimen ---> For changing depth of underline
+\renewcommand{\baselinestretch}{1}
+\pagestyle{empty}
+
+\pagestyle{headandfoot}
+\headrule
+\newcommand{\continuedmessage}{%
+  \ifcontinuation{\footnotesize Pregunta \ContinuedQuestion\ continua\ldots}{}%
+}
+\runningheader{\footnotesize Programa de Ingeniería de Sistemas}
+{\footnotesize Investigación de Operaciones I}
+{\footnotesize Página \thepage\ de \numpages}
+\footrule
+\footer{\footnotesize }
+{}
+{\ifincomplete{\footnotesize Pregunta \IncompleteQuestion\ continua en la siguiente página \ldots}
+  {\iflastpage{\footnotesize Final del examen}{\footnotesize Por favor vea la siguiente página\ldots}}}
+\usepackage{amsfonts,amsmath}
+\usepackage{cleveref}
+\crefname{figure}{figure}{figures}
+\crefname{question}{question}{questions}
+\renewcommand\thequestion{\arabic{question}}
+\renewcommand{\questionlabel}{\thequestion)}
+\renewcommand{\questionshook}{%
+  \setlength{\leftmargin}{0pt}%
+  \setlength{\labelwidth}{-\labelsep}%
+}
+\decimalpoint
+\nopointsinmargin
+\pointpoints{Punto}{Punto}
+
+\marginpointname{\points}
+\pointformat{\boldmath\themarginpoints}
+\bracketedpoints
+\usepackage{quoting,xparse}
+
+\pointpoints{punto}{puntos}
+\bonuspointpoints{punto extra}{puntos extra}
+ 
+\totalformat{Pregunta \thequestion: \totalpoints puntos}
+ 
+\hqword{Pregunta}
+\hpgword{Página}
+\hpword{Puntos}
+\hsword{Puntos obtenidos}
+\htword{Total}
+\usepackage{circuitikz}
+\usepackage{color}
+\usepackage{pgfplots,graphicx}
+
+\usepackage{mathrsfs}
+\newcommand{\Laplace}[1]{\ensuremath{\mathscr{L}{\left\lbrace #1\right\rbrace}}}
+\newcommand{\InvLap}[1]{\ensuremath{\mathscr{L}^{-1}{\left\lbrace #1\right\rbrace}}}
+
+\usepackage{background}
+
+% Configuración del fondo
+\backgroundsetup{
+  scale=1,
+  color=black,
+  opacity=1,
+  angle=0,
+  pages=all,
+  position=current page.south west,
+  nodeanchor=south west,
+  vshift=0mm,
+  hshift=0mm,
+  contents={\includegraphics[width=\paperwidth,height=\paperheight]{fondo.pdf}}
+}
+
+\begin{document}
+%\printanswers
+\noprintanswers
+%\shadedsolutions
+%\fillwithdottedlines
+\shorthandoff{<>}
+\thispagestyle{empty}
+\begin{center}
+    \textit{\textbf{Examen de Primera Convocatoria}}
+\end{center}
+\noindent
+\vspace{-.1cm}
+\begin{minipage}[t]{.6\textwidth}%
+  {\bfseries Nombres}: \makebox[.75\textwidth]{\hrulefill} \par
+  {\bfseries Apellidos}: \makebox[.75\textwidth]{\hrulefill} \par
+  {\bfseries Docente}: Ricardo Largaespada
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{.4\textwidth}%
+  {\bfseries Curso}: Investigación de Operaciones I \par
+  {\bfseries Fecha}: 05 de diciembre 2025 \par
+  {\bfseries Grupo:} 
+  \vspace{1ex}
+\end{minipage}    \hfill
+\rule{\textwidth}{1pt}
+
+\begin{comment}
+\noindent\underline{\sc Instrucciones a estudiantes}
+\vspace{5mm}
+\begin{enumerate}
+\item Este examen contiene {\bf TRES (3)} preguntas.
+\item Puedes utilizar calculadora. Sin embargo, debes de escribir sistemáticamente los pasos del trabajo.
+\item Entrega todo el trabajo adicional en páginas rotuladas.
+\end{enumerate}
+
+\begin{center}
+\textbf{Tabla (para uso EXCLUSIVO del profesor)}\\
+\addpoints
+\combinedgradetable[v][questions]
+\end{center}
+	
+\noindent
+\rule[1ex]{\textwidth}{1pt}
+\end{comment}
+
+\begin{questions}
+
+\titledquestion{Dualidad}[10]
+Una empresa fabrica dos productos, \(Q_1\) y \(Q_2\), utilizando tres recursos limitados: \emph{Horas de mano de obra}, \emph{Materia prima} y \emph{Tiempo de máquina}. La utilidad unitaria de cada producto es \(\text{Utilidad de } Q_1 = 50 \text{ u.m.}, \quad \text{Utilidad de } Q_2 = 35 \text{ u.m.}\).
+
+\[
+\begin{array}{c|cc|c}
+\text{Recurso} & Q_1 & Q_2 & \text{Disponibilidad} \\
+\hline
+\text{Mano de obra (h)} & 3 & 2 & 60 \\
+\text{Materia prima (kg)} & 2 & 4 & 80 \\
+\text{Tiempo de máquina (h)} & 1 & 3 & 54 \\
+\end{array}
+\]
+
+\begin{parts}
+    \part Plantea el modelo de programación lineal primal para maximizar la utilidad y determina la solución óptima (cantidades óptimas de \(Q_1\) y \(Q_2\) y valor máximo de la función objetivo).
+    \part Formula el problema dual asociado. Interpreta el valor económico de cada recurso.
+    \part Con base en los resultados, comenta si sería rentable aumentar en una unidad la disponibilidad de mano de obra.
+\end{parts}
+
+\fillwithdottedlines{6cm}
+
+\titledquestion{Transporte (Balanceado)}[10]
+Una empresa distribuye un producto desde tres plantas \(A, B, C\) hacia tres centros de distribución \(D_1, D_2, D_3\). Los costos unitarios de transporte (en unidades monetarias) y las capacidades de oferta y demanda se resumen en la siguiente tabla:
+
+\[
+\begin{array}{c|ccc|c}
+ & D_1 & D_2 & D_3 & \text{Oferta} \\
+\hline
+A & 6 & 8 & 5 & 25 \\
+B & 4 & 7 & 6 & 30 \\
+C & 9 & 5 & 4 & 20 \\
+\hline
+\text{Demanda} & 20 & 25 & 30 & \\
+\end{array}
+\]
+
+\begin{parts}
+    \part Verifica que el problema está balanceado. En caso de ser necesario, explica cómo se balancearía.
+    \part Encuentra una solución básica inicial mediante el Método de la Esquina Noroeste \emph{o} el Método del Costo Mínimo (indica claramente cuál utilizas).
+    \part A partir de la solución básica inicial, mejora la solución utilizando el método de transporte hasta obtener una solución óptima o argumentar por qué lo es.
+\end{parts}
+
+\fillwithdottedlines{6cm}
+
+\titledquestion{Asignación}[10]
+Una empresa debe asignar cuatro técnicos \(T_1, T_2, T_3, T_4\) a cuatro proyectos \(P_1, P_2, P_3, P_4\). El costo (en unidades monetarias) de asignar cada técnico a cada proyecto se muestra en la siguiente matriz:
+
+\[
+\begin{array}{c|cccc}
+ & P_1 & P_2 & P_3 & P_4 \\
+\hline
+T_1 & 14 & 22 & 13 & 19 \\
+T_2 & 18 & 17 & 20 & 15 \\
+T_3 & 21 & 24 & 19 & 23 \\
+T_4 & 16 & 20 & 18 & 17 \\
+\end{array}
+\]
+
+\begin{parts}
+    \part Plantea el modelo de asignación como un problema de programación lineal.
+    \part Aplica el Método Húngaro para determinar la asignación óptima. Muestra claramente al menos dos iteraciones (reducciones por filas/columnas, cubrimiento de ceros, ajustes, etc.).
+    \part Indica la asignación óptima final y el costo mínimo total.
+\end{parts}
+
+\fillwithdottedlines{6cm}
+
+\end{questions}
+
+\end{document}

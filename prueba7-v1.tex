@@ -1,0 +1,156 @@
+\documentclass[11pt,paper=a4,answers,addpoints]{exam}
+\usepackage{graphicx,lastpage,comment}
+\usepackage{upgreek}
+\usepackage{censor}
+\censorruledepth=-.2ex
+\censorruleheight=.1ex
+\hyphenpenalty 10000
+\usepackage[paperheight=10.5in,paperwidth=8.27in,bindingoffset=0in,left=0.8in,right=0.8in, top=1.3in,bottom=1in,headsep=.5\baselineskip]{geometry}
+\flushbottom
+\usepackage[normalem]{ulem}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\renewcommand\ULthickness{2pt}
+\setlength\ULdepth{1.5ex}
+\renewcommand{\baselinestretch}{1}
+\pagestyle{empty}
+
+\pagestyle{headandfoot}
+\headrule
+\newcommand{\continuedmessage}{%
+  \ifcontinuation{\footnotesize Pregunta \ContinuedQuestion\ continua\ldots}{}%
+}
+\runningheader{\footnotesize Programa de Ingeniería de Sistemas}
+{\footnotesize Prueba Asignación — Versión A}
+{\footnotesize Página \thepage\ de \numpages}
+\footrule
+\footer{\footnotesize }
+{}
+{\ifincomplete{\footnotesize Pregunta \IncompleteQuestion\ continua en la siguiente página \ldots}
+  {\iflastpage{\footnotesize Final del examen}{\footnotesize Por favor vea la siguiente página\ldots}}}
+\usepackage{amsfonts,amsmath}
+\usepackage{cleveref}
+\crefname{figure}{figura}{figuras}
+\crefname{question}{pregunta}{preguntas}
+\renewcommand\thequestion{\arabic{question}}
+\renewcommand{\questionlabel}{\thequestion)}
+\renewcommand{\questionshook}{%
+  \setlength{\leftmargin}{0pt}%
+  \setlength{\labelwidth}{-\labelsep}%
+}
+\decimalpoint
+\nopointsinmargin
+\pointpoints{punto}{puntos}
+\marginpointname{\points}
+\pointformat{\boldmath\themarginpoints}
+\bracketedpoints
+\usepackage{quoting,xparse}
+\pointpoints{punto}{puntos}
+\bonuspointpoints{punto extra}{puntos extra}
+\totalformat{Pregunta \thequestion: \totalpoints puntos}
+\hqword{Pregunta}
+\hpgword{Página}
+\hpword{Puntos}
+\hsword{Puntos obtenidos}
+\htword{Total}
+\usepackage{circuitikz}
+\usepackage{color}
+\usepackage{pgfplots,graphicx}
+\pgfplotsset{compat=1.18}
+\usepackage{mathrsfs}
+\newcommand{\Laplace}[1]{\ensuremath{\mathscr{L}{\left\lbrace #1\right\rbrace}}}
+\newcommand{\InvLap}[1]{\ensuremath{\mathscr{L}^{-1}{\left\lbrace #1\right\rbrace}}}
+
+% === Fondo activado ===
+\usepackage{background}
+\backgroundsetup{
+  scale=1,
+  color=black,
+  opacity=1,
+  angle=0,
+  pages=all,
+  position=current page.south west,
+  nodeanchor=south west,
+  vshift=0mm,
+  hshift=0mm,
+  contents={\includegraphics[width=\paperwidth,height=\paperheight]{fondo.pdf}}
+}
+
+\begin{document}
+\noprintanswers
+\shorthandoff{<>}
+\thispagestyle{empty}
+
+%==================== CABECERA ====================
+\begin{center}
+    \textit{\textbf{Investigación de Operaciones I — Prueba de Asignación}}\\
+    \small Modelo de asignación
+\end{center}
+\vspace{-.1cm}
+\noindent
+\begin{minipage}[t]{.7\textwidth}%
+  {\bfseries Nombres}: \makebox[.75\textwidth]{\hrulefill} \par
+  {\bfseries Apellidos}: \makebox[.75\textwidth]{\hrulefill} \par
+  {\bfseries Docente}: Ricardo Largaespada
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{.4\textwidth}%
+  {\bfseries Curso}: Investigación de Operaciones I\par
+  {\bfseries Fecha}: \makebox[2.5cm]{\hrulefill} \par
+  {\bfseries Grupo}: \rule{2.8cm}{.4pt}
+\end{minipage}
+\par\noindent\rule{\textwidth}{1pt}
+
+\noindent\textbf{Instrucciones.} Muestre la \textbf{asignación} y el \textbf{cálculo} en cada inciso. \hfill Total: 10 puntos.
+
+%==================== PREGUNTA ====================
+\begin{questions}
+
+\question \textbf{Asignación de docentes a cursos de verano}
+
+En la carrera de Ingeniería de Sistemas se deben asignar docentes a cuatro cursos de verano: Investigación de Operaciones I, Estadística Aplicada, Álgebra Lineal y Métodos Numéricos.
+
+La coordinación dispone de cinco docentes \(D_1, D_2, D_3, D_4, D_5\). La tabla muestra el \textbf{número esperado de estudiantes aprobados} si cada docente imparte cada curso:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Docente $\backslash$ Curso} & \textbf{IO I} & \textbf{Estadística} & \textbf{Álgebra Lineal} & \textbf{Métodos Num.} \\
+\hline
+\textbf{$D_1$} & 72 & 74 & 68 & 70 \\
+\hline
+\textbf{$D_2$} & 75 & 71 & 69 & 72 \\
+\hline
+\textbf{$D_3$} & 70 & 78 & 77 & 73 \\
+\hline
+\textbf{$D_4$} & 73 & 69 & 80 & 78 \\
+\hline
+\textbf{$D_5$} & 74 & 76 & 66 & 71 \\
+\hline
+\end{tabular}
+\end{center}
+
+Solo se abrirán estos cuatro cursos; uno de los cinco docentes quedará en \emph{apoyo académico e investigación}.
+
+\begin{parts}
+
+\part[1] Agregue una quinta ``tarea'' ficticia \textbf{Apoyo académico / investigación}, con rendimiento \(0\) para todo docente. Construya la \textbf{matriz ampliada} \(5\times 5\) y formule el modelo de asignación que maximiza el número total esperado de aprobados (variables, función objetivo y restricciones).
+
+\part[1] El método Húngaro trabaja con \textbf{minimización}. A partir de la matriz ampliada, construya una matriz de costos \(C=(c_{ij})\) usando
+\[
+    c_{ij} = - r_{ij}.
+\]
+Escriba explícitamente la matriz de costos.
+
+\part[8] Aplique el método Húngaro y obtenga una \textbf{asignación óptima}. Indique:
+\begin{itemize}
+    \item qué docente se asigna a cada curso,
+    \item qué docente queda en Apoyo académico / investigación,
+    \item el número total máximo esperado de aprobados.
+\end{itemize}
+
+\end{parts}
+
+\end{questions}
+
+\end{document}
