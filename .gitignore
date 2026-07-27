@@ -28,6 +28,10 @@
 *.vrb
 *.run.xml
 *.bcf
+*.pre
+*.xdv
+*.pdf
+
 
 # OS/System Files
 .DS_Store
