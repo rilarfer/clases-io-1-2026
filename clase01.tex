@@ -126,16 +126,41 @@ Matemáticamente, podemos describir los problemas de optimización como sigue:
 \min \quad &f(x)  \\
 \text{sujeto a} \quad & x \in X,
 \end{align*}
+
+\begin{itemize}
+    \item $x = (x_1, x_2, \dots, x_n)^T \in \mathbb{R}^n$: Vector de \textbf{variables de decisión}.
+    \item $f(x): \mathbb{R}^n \to \mathbb{R}$: \textbf{Función objetivo} a minimizar.
+    \item $X \subseteq \mathbb{R}^n$: Conjunto de soluciones factibles definido por las restricciones.
+\end{itemize}
 \end{frame}
 
 \begin{frame}
 \frametitle{Problemas de Maximización}
-De manera similar, podemos definir un \textbf{problema de maximización} cambiando la condición final.
+De manera similar, podemos definir un \textbf{problema de maximización} cambiando la condición final:
+
+\begin{align*}
+\max \quad &f(x)  \\
+\text{sujeto a} \quad & x \in X
+\end{align*}
+
+\begin{block}{Propiedad de Equivalencia}
+Todo problema de maximización puede expresarse como minimización negando la función objetivo:
+\[ \max f(x) \iff \min \big(-f(x)\big) \]
+\end{block}
 \end{frame}
 
 \begin{frame}
 \frametitle{Ejemplo y Tutorial}
 En esta clase introductoria, presentamos un ejemplo simple de optimización en el contexto de la \textbf{planificación de la producción}.
+
+\begin{block}{Ruta del Ejemplo}
+\begin{enumerate}
+    \item Definir las \textbf{variables de decisión} requeridas.
+    \item Construir la \textbf{función objetivo} de beneficio neto.
+    \item Formular las \textbf{restricciones} de recursos y demandas.
+    \item Interpretar la \textbf{solución óptima}.
+\end{enumerate}
+\end{block}
 \end{frame}
 
 \begin{frame}
@@ -173,6 +198,11 @@ Mano de Obra A & 80 horas & \$50 / hora \\
 Mano de Obra B & 100 horas & \$40 / hora \\
 \hline
 \end{tabular}
+
+\vspace{0.2cm}
+\begin{block}{Nota sobre la Materia Prima}
+La cantidad de materia prima no está fija a priori; se adquiere la cantidad exacta necesaria $x_M$ para satisfacer la producción semanal deseada.
+\end{block}
 \end{frame}
 
 \begin{frame}
@@ -226,19 +256,30 @@ $$
 \text{costos} = 10 x_M + 50 x_A + 40 x_B
 $$
 $$
-\text{maximizar} \quad 270 y_U + 210 y_V - 10 x_M - 50 x_A - 40 x_B
+\text{maximizar } Z = 270 y_U + 210 y_V - 10 x_M - 50 x_A - 40 x_B
 $$
+
+\begin{block}{Explicación de Coeficientes}
+\begin{itemize}
+    \item Ingresos: \$270 por unidad $U$ y \$210 por unidad $V$.
+    \item Costos: \$10/g de materia prima, \$50/hr de MO A y \$40/hr de MO B.
+\end{itemize}
+\end{block}
 \end{frame}
 
 \begin{frame}
 \frametitle{Restricciones}
 $$
 \begin{aligned}
-    10 y_U + 9 y_V &\leq x_M \quad \text{(materia prima)} \\
-    y_U + y_V &\leq x_A \quad \text{(mano de obra A)} \\
-    2 y_U + y_V &\leq x_B \quad \text{(mano de obra B)} \\
+    10 y_U + 9 y_V &\leq x_M \quad \text{(materia prima utilizable)} \\
+    y_U + y_V &\leq x_A \quad \text{(mano de obra A requerida)} \\
+    2 y_U + y_V &\leq x_B \quad \text{(mano de obra B requerida)} \\
 \end{aligned}
 $$
+
+\begin{block}{Interpretación}
+Cada desigualdad establece que el consumo total consumido por la producción de $y_U$ e $y_V$ no debe exceder los recursos contratados o adquiridos ($x_M, x_A, x_B$).
+\end{block}
 \end{frame}
 
 \begin{frame}
@@ -259,8 +300,26 @@ $$
 \end{frame}
 
 \begin{frame}
+\frametitle{Propiedades de un Modelo de Programación Lineal}
+Este modelo pertenece a la \textbf{Programación Lineal (PL)} porque sus ecuaciones satisfacen cuatro supuestos clave:
+\begin{itemize}
+    \item \textbf{Proporcionalidad}: La contribución de cada variable es directamente proporcional a su valor.
+    \item \textbf{Aditividad}: La función objetivo y restricciones son la suma directa de los efectos de cada variable.
+    \item \textbf{Divisibilidad}: Las variables de decisión pueden tomar valores continuos (fraccionarios).
+    \item \textbf{Certeza}: Todos los parámetros (precios, requerimientos, capacidades) se suponen fijos y conocidos.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
 \frametitle{Solución Óptima}
 Una solución óptima es cualquier asignación de valores a las variables de decisión que cumpla con las restricciones y que maximice o minimice el objetivo.
+
+\begin{block}{Tipos de Soluciones}
+\begin{itemize}
+    \item \textbf{Solución Factible}: Satisface todas las restricciones simultáneamente.
+    \item \textbf{Solución Óptima}: Es la solución factible que alcanza el mejor valor en la función objetivo.
+\end{itemize}
+\end{block}
 \end{frame}
 
 \begin{frame}
@@ -278,12 +337,24 @@ Suponiendo que resolvemos el modelo con método símplex:
     \item $y_U = 20$ unidades \pause
     \item $y_V = 60$ unidades \pause
     \item $x_M = 10(20) + 9(60) = 740$ g \pause
+    \item $x_A = 20 + 60 = 80$ hrs \pause
+    \item $x_B = 2(20) + 60 = 100$ hrs \pause
     \item Beneficio máximo: \$15\,900
 \end{itemize}
 \pause
 \begin{block}{Interpretación}
 Es óptimo producir ambas versiones en las cantidades calculadas para usar eficientemente los recursos y maximizar el beneficio.
 \end{block}
+\end{frame}
+
+\begin{frame}
+\frametitle{Resumen de la Sesión}
+\begin{itemize}
+    \item Un modelo de optimización incluye \textbf{variables de decisión}, \textbf{función objetivo} y \textbf{restricciones}.
+    \item La \textbf{región factible} agrupa las soluciones válidas; la \textbf{solución óptima} es la mejor de ellas.
+    \item La \textbf{Programación Lineal} presupone proporcionalidad, aditividad, divisibilidad y certeza.
+    \item La correcta formulación matemática permite tomar decisiones informadas en la gestión y producción.
+\end{itemize}
 \end{frame}
 
 \begin{frame}

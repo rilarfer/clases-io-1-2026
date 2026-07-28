@@ -1,6 +1,7 @@
 \documentclass{beamer}
 
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc} % Manejo de caracteres en español
 \usepackage[spanish]{babel}
 \usepackage{amsmath}
 \usepackage[nosetup]{evan}
@@ -13,7 +14,7 @@
 \subtitle{Unidad 1: Elementos de Programación Lineal}
 \author{Ricardo Jesús Largaespada Fernández}
 \institute{Ingeniería de Sistemas, DACTIC, UNI}
-\date{12 de Agosto, 2025}
+\date{27 de Julio, 2026}
 
 \begin{document}
 
@@ -43,35 +44,54 @@
 \begin{frame}
     \frametitle{1.2.1 Conceptos Básicos}
     \begin{itemize}
-        \item \textbf{Variables de Decisión:} Representan las opciones o decisiones que se pueden tomar.
-        \item \textbf{Función Objetivo:} Expresión matemática que se desea maximizar o minimizar.
-        \item \textbf{Restricciones:} Limitaciones que deben cumplirse en el modelo.
+        \item \textbf{Variables de Decisión:} Representan las opciones o decisiones que se pueden tomar ($x_1, x_2, \dots, x_n$).
+        \item \textbf{Función Objetivo:} Expresión matemática lineal que se desea maximizar o minimizar ($Z = f(x)$).
+        \item \textbf{Restricciones:} Limitaciones físicas, operativas o financieras que limitan los valores de las variables.
+        \item \textbf{Condición de No Negatividad:} Las variables representan cantidades físicas realistas ($x_j \geq 0$).
     \end{itemize}
     \begin{table}[]
         \centering
-        \begin{tabular}{|c|c|}
+        \resizebox{\textwidth}{!}{
+        \begin{tabular}{|c|c|c|}
             \hline
-            \textbf{Concepto} & \textbf{Ejemplo} \\ \hline
-            Variables de Decisión & \(x_{ij}\) \\ \hline
-            Función Objetivo & Minimizar \(Z = \sum C_{ij} x_{ij}\) \\ \hline
-            Restricciones & Capacidad de almacenes \\ \hline
-        \end{tabular}
+            \textbf{Concepto} & \textbf{Definición Matemática} & \textbf{Ejemplo Práctico} \\ \hline
+            Variables de Decisión & $x_{ij} \geq 0$ & Cantidad enviada del almacén $i$ a la tienda $j$ \\ \hline
+            Función Objetivo & $\min Z = \sum c_{ij} x_{ij}$ & Minimizar el costo total de transporte \\ \hline
+            Restricciones & $\sum_j x_{ij} \leq S_i$ & No exceder la capacidad del almacén $i$ \\ \hline
+        \end{tabular}}
     \end{table}
 \end{frame}
 
 % Ejemplo Básico de Programación Lineal
 \begin{frame}
     \frametitle{Ejemplo Básico de Programación Lineal}
+    \small
     \textbf{Problema:} Minimizar los costos de transporte desde 2 almacenes hasta 3 tiendas.
     \begin{itemize}
-        \item \textbf{Variables de Decisión:} \(x_{ij}\) (cantidad enviada de almacén \(i\) a tienda \(j\)).
-        \item \textbf{Función Objetivo:} Minimizar \(Z = \sum C_{ij} x_{ij}\).
-        \item \textbf{Restricciones:} Capacidad de los almacenes, demanda de las tiendas.
+        \item \textbf{Variables de Decisión:} \(x_{ij}\) (cantidad enviada de almacén \(i \in \{1,2\}\) a tienda \(j \in \{1,2,3\}\)).
+        \item \textbf{Función Objetivo:} Minimizar el costo total:
+        \[ \min Z = \sum_{i=1}^{2} \sum_{j=1}^{3} C_{ij} x_{ij} \]
+        \item \textbf{Restricciones:} Capacidad de almacenes ($S_i$), demanda de tiendas ($D_j$) y no negatividad ($x_{ij} \geq 0$).
     \end{itemize}
     \begin{figure}
         \centering
-        \includegraphics[width=0.5\textwidth]{images/transportation_problem.png} % Inserta un diagrama si lo tienes
+        \includegraphics[width=0.32\textwidth]{images/transportation_problem.png}
     \end{figure}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Formulación Completa del Modelo de Transporte}
+    Al desplegar todas las ecuaciones para 2 almacenes y 3 tiendas obtenemos:
+    {\footnotesize
+    \begin{align*}
+    \min Z = \quad & C_{11}x_{11} + C_{12}x_{12} + C_{13}x_{13} + C_{21}x_{21} + C_{22}x_{22} + C_{23}x_{23} \\
+    \text{sujeto a} \quad & x_{11} + x_{12} + x_{13} \leq S_1 \quad \text{(Oferta Almacén 1)} \\
+    & x_{21} + x_{22} + x_{23} \leq S_2 \quad \text{(Oferta Almacén 2)} \\
+    & x_{11} + x_{21} \geq D_1 \quad \text{(Demanda Tienda 1)} \\
+    & x_{12} + x_{22} \geq D_2 \quad \text{(Demanda Tienda 2)} \\
+    & x_{13} + x_{23} \geq D_3 \quad \text{(Demanda Tienda 3)} \\
+    & x_{ij} \geq 0 \quad \forall i \in \{1,2\}, j \in \{1,2,3\}
+    \end{align*}}
 \end{frame}
 
 % Metodología General de la Modelación
@@ -79,11 +99,11 @@
 \begin{frame}
     \frametitle{1.2.2 Metodología General de la Modelación}
     \begin{enumerate}
-        \item \textbf{Definir el problema:} Identificación del objetivo y restricciones.
-        \item \textbf{Formular el modelo:} Crear ecuaciones que representen el problema.
-        \item \textbf{Resolver el modelo:} Encontrar la mejor solución matemática.
-        \item \textbf{Validar el modelo:} Comparar con la realidad para asegurarse de su precisión.
-        \item \textbf{Implementar la solución:} Aplicar la solución obtenida en la práctica.
+        \item \textbf{Definir el problema:} Identificación clara del objetivo del sistema y los límites operacionales.
+        \item \textbf{Formular el modelo:} Traducir las relaciones cuantitativas a ecuaciones e inequaciones matemáticas.
+        \item \textbf{Resolver el modelo:} Emplear algoritmos (e.g., Métodos Símplex o Solver) para obtener la solución óptima.
+        \item \textbf{Validar el modelo:} Verificar la coherencia técnica de los resultados y realizar análisis de sensibilidad.
+        \item \textbf{Implementar la solución:} Aplicar los resultados para optimizar las operaciones reales.
     \end{enumerate}
 \end{frame}
 
@@ -101,9 +121,10 @@
 \begin{frame}
     \frametitle{Ejemplos Prácticos en Investigación de Operaciones}
     \begin{itemize}
-        \item \textbf{Optimización de la Cadena de Suministro:} Minimización de costos en la distribución de productos.
-        \item \textbf{Asignación de Recursos:} Asignación de tareas a empleados.
-        \item \textbf{Programación de Producción:} Maximizar la producción con recursos limitados.
+        \item \textbf{Optimización de la Cadena de Suministro:} Minimización de costos en la distribución y transporte de mercancías.
+        \item \textbf{Asignación de Recursos y Personal:} Asignación óptima de tareas y horarios a trabajadores o máquinas.
+        \item \textbf{Mezcla de Productos y Dietas:} Maximizar ganancias o minimizar costos de materia prima manteniendo estándares nutricionales o de calidad.
+        \item \textbf{Programación de Producción:} Planificación temporal de la manufactura maximizando el uso de capacidad limitada.
     \end{itemize}
 \end{frame}
 
