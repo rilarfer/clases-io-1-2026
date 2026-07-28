@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problema de las 8 Reinas - Demostrador Interactivo & Gurobi MILP</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <!-- MathJax for rendering LaTeX equations -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="logo-area">
+                <div class="crown-badge"><i data-lucide="crown"></i></div>
+                <div>
+                    <h1>El Problema de las 8 Reinas</h1>
+                    <p class="subtitle">Investigación de Operaciones I &bull; Modelación Lineal Entera & Solver Gurobi</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-theme-toggle" class="icon-btn" title="Cambiar Tema"><i data-lucide="moon"></i></button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="tab-board"><i data-lucide="layout-grid"></i> Tablero Interactivo & Backtracking</button>
+            <button class="tab-btn" data-tab="tab-gurobi"><i data-lucide="binary"></i> Formulación PL Entera & Gurobi (Python)</button>
+        </nav>
+
+        <!-- Tab 1: Interactive Chessboard -->
+        <div id="tab-board" class="tab-content active">
+            <!-- Toolbar for Responsive View & Quick Access -->
+            <div class="responsive-toolbar">
+                <button id="btn-toggle-menu" class="btn btn-secondary btn-sm" title="Mostrar/Ocultar Menú de Controles">
+                    <i data-lucide="sliders"></i>
+                    <span id="toggle-menu-text">Menú de Opciones</span>
+                    <i data-lucide="chevron-down" id="toggle-menu-icon"></i>
+                </button>
+
+                <div class="quick-sol-wrapper">
+                    <label for="quick-sol-select"><i data-lucide="crown"></i> Solución:</label>
+                    <select id="quick-sol-select" class="sol-dropdown"></select>
+                </div>
+
+                <div class="quick-action-buttons">
+                    <button id="quick-btn-hint" class="btn btn-outline btn-sm"><i data-lucide="lightbulb"></i> Sugerir</button>
+                    <button id="quick-btn-reset" class="btn btn-secondary btn-sm"><i data-lucide="rotate-ccw"></i> Reiniciar</button>
+                </div>
+            </div>
+
+            <main class="main-grid">
+                <!-- Left Side: Controls & Info -->
+                <section class="panel control-panel" id="control-panel">
+                    <!-- Dropdown Filter for panel sections -->
+                    <div class="card control-view-card">
+                        <div class="view-selector-wrapper">
+                            <label for="select-control-view"><i data-lucide="list-filter"></i> Mostrar Sección:</label>
+                            <select id="select-control-view" class="control-view-dropdown">
+                                <option value="all">Ver Todas las Opciones</option>
+                                <option value="status">📊 Estado del Juego</option>
+                                <option value="manual">🎛️ Controles Manuales</option>
+                                <option value="solver">⚡ Resolutor y Soluciones</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Status Card -->
+                    <div class="card status-card" data-section="status">
+                        <div class="status-header">
+                            <span class="card-title"><i data-lucide="activity"></i> Estado del Juego</span>
+                            <span id="status-badge" class="badge badge-info">En Progreso</span>
+                        </div>
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <span class="metric-value" id="metric-queens">0 / 8</span>
+                                <span class="metric-label">Reinas Colocadas</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value" id="metric-conflicts">0</span>
+                                <span class="metric-label">Ataques / Conflictos</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value" id="metric-safe">64</span>
+                                <span class="metric-label">Casillas Seguras</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="queens-progress" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Mode Controls -->
+                    <div class="card controls-card" data-section="manual">
+                        <h2 class="card-title"><i data-lucide="sliders"></i> Controles Manuales</h2>
+                        <div class="button-group">
+                            <button id="btn-reset" class="btn btn-secondary"><i data-lucide="rotate-ccw"></i> Reiniciar Tablero</button>
+                            <button id="btn-hint" class="btn btn-outline"><i data-lucide="lightbulb"></i> Sugerir Casilla</button>
+                        </div>
+
+                        <div class="toggle-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="chk-show-threats" checked>
+                                <span class="slider"></span>
+                                <span class="toggle-label"><i data-lucide="shield-alert"></i> Mostrar líneas de ataque</span>
+                            </label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="chk-show-safe" checked>
+                                <span class="slider"></span>
+                                <span class="toggle-label"><i data-lucide="eye"></i> Resaltar casillas seguras (Puntos verdes)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Auto-Solver & Navigation -->
+                    <div class="card solver-card" data-section="solver">
+                        <h2 class="card-title"><i data-lucide="cpu"></i> Resolutor Automático (Backtracking)</h2>
+                        <p class="card-desc">Explora las 92 soluciones posibles al problema de las 8 reinas.</p>
+                        
+                        <div class="solver-controls">
+                            <button id="btn-solve-auto" class="btn btn-primary btn-block"><i data-lucide="play"></i> Resolver Automáticamente</button>
+                            <button id="btn-continue-solver" class="btn btn-success btn-block" style="display: none; margin-top: 10px;">
+                                <i data-lucide="play"></i> Continuar a la Siguiente Solución
+                            </button>
+                            
+                            <div class="speed-control">
+                                <label for="slider-speed">Velocidad de Animación:</label>
+                                <input type="range" id="slider-speed" min="10" max="500" value="150" step="10">
+                                <span id="speed-label">150 ms</span>
+                            </div>
+                        </div>
+
+                        <!-- Solution Explorer -->
+                        <div class="solution-explorer">
+                            <span class="explorer-title">Explorador de Soluciones Validadas</span>
+                            <div class="explorer-nav">
+                                <button id="btn-prev-sol" class="btn btn-icon-only" disabled><i data-lucide="chevron-left"></i></button>
+                                <div class="sol-select-wrapper">
+                                    <span>Solución</span>
+                                    <select id="select-sol-number" class="sol-dropdown"></select>
+                                    <span>de <strong id="sol-total">92</strong></span>
+                                </div>
+                                <button id="btn-next-sol" class="btn btn-icon-only"><i data-lucide="chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Center/Right: Chessboard -->
+                <section class="panel board-panel">
+                    <div class="board-wrapper">
+                        <!-- Row 1: Top Files Labels -->
+                        <div class="label-corner"></div>
+                        <div class="board-labels files-top">
+                            <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span>
+                        </div>
+                        <div class="label-corner"></div>
+
+                        <!-- Row 2: Left Ranks, Chessboard Container, Right Ranks -->
+                        <div class="board-labels ranks-left">
+                            <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+                        </div>
+
+                        <div class="chessboard-container">
+                            <div id="chessboard" class="chessboard"></div>
+                            <!-- Canvas overlay for attack lines drawing -->
+                            <canvas id="attack-canvas"></canvas>
+                        </div>
+
+                        <div class="board-labels ranks-right">
+                            <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+                        </div>
+
+                        <!-- Row 3: Bottom Files Labels -->
+                        <div class="label-corner"></div>
+                        <div class="board-labels files-bottom">
+                            <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span>
+                        </div>
+                        <div class="label-corner"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Tab 2: Gurobi Linear Programming Model -->
+        <div id="tab-gurobi" class="tab-content">
+            <main class="gurobi-grid">
+                <!-- Mathematical Formulation -->
+                <section class="card math-formulation-card">
+                    <h2 class="card-title"><i data-lucide="file-math"></i> Formulación Matemática de Programación Lineal Entera (PLE 0-1)</h2>
+                    <p class="card-desc">El problema de las 8 reinas se puede expresar como un <strong>Programa Lineal Binario 0-1</strong>. Para un tablero de tamaño $N \times N$ ($N=8$):</p>
+                    
+                    <div class="math-details">
+                        <div class="math-group">
+                            <h3>1. Variables de Decisión Binarias</h3>
+                            <p>Definimos $x_{i,j}$ para cada fila $i \in \{1, \dots, N\}$ y columna $j \in \{1, \dots, N\}$:</p>
+                            <p class="equation">
+                                $$x_{i,j} = \begin{cases} 1 & \text{si se coloca una reina en la casilla } (i, j) \\ 0 & \text{en caso contrario} \end{cases}$$
+                            </p>
+                        </div>
+
+                        <div class="math-group">
+                            <h3>2. Función Objetivo</h3>
+                            <p>Maximizar el número total de reinas colocadas en el tablero:</p>
+                            <p class="equation">
+                                $$\max Z = \sum_{i=1}^{N} \sum_{j=1}^{N} x_{i,j}$$
+                            </p>
+                        </div>
+
+                        <div class="math-group">
+                            <h3>3. Restricciones del Sistema</h3>
+                            <ul>
+                                <li><strong>Una reina por fila:</strong> $\sum_{j=1}^{N} x_{i,j} = 1 \quad \forall i = 1, \dots, N$</li>
+                                <li><strong>Una reina por columna:</strong> $\sum_{i=1}^{N} x_{i,j} = 1 \quad \forall j = 1, \dots, N$</li>
+                                <li><strong>Máximo una por diagonal principal:</strong> $\sum_{i - j = k} x_{i,j} \leq 1 \quad \forall k \in \{-(N-1), \dots, N-1\}$</li>
+                                <li><strong>Máximo una por anti-diagonal:</strong> $\sum_{i + j = k} x_{i,j} \leq 1 \quad \forall k \in \{2, \dots, 2N\}$</li>
+                            </ul>
+                        </div>
+
+                        <!-- Explanation of 92 solutions -->
+                        <div class="math-group highlight-box">
+                            <h3><i data-lucide="search-code"></i> ¿Cómo encontramos las 92 Soluciones?</h3>
+                            <p><strong>1. Con Algoritmo de Backtracking (Poda de Árbol):</strong></p>
+                            <p>El espacio ingenuo contiene $\binom{64}{8} = 4,426,165,368$ combinaciones. Restringiendo 1 reina por columna baja a $8^8 = 16,777,216$. Mediante la poda recursiva de ramas invalidadas en cada columna, se exploran solo <strong>15,720 estados</strong> obteniendo las <strong>92 soluciones exactas</strong>.</p>
+                            
+                            <p style="margin-top: 8px;"><strong>2. Con Gurobi Solution Pool (Piscina de Soluciones):</strong></p>
+                            <p>Configurando Gurobi para buscar soluciones múltiples con:</p>
+                            <p class="equation">
+                                $$\text{model.Params.PoolSearchMode} = 2, \qquad \text{model.Params.PoolSolutions} = 100$$
+                            </p>
+                            <p>Gurobi explora el árbol de Branch-and-Bound reteniendo todas las soluciones binarias factibles con $Z=8$.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Python Gurobi Code & Live Console -->
+                <section class="panel gurobi-code-panel">
+                    <div class="card code-card">
+                        <div class="code-header">
+                            <span class="card-title"><i data-lucide="terminal"></i> Código Python Gurobi (Obtener las 92 Soluciones)</span>
+                            <button id="btn-copy-code" class="btn btn-secondary btn-sm"><i data-lucide="copy"></i> Copiar Código</button>
+                        </div>
+                        <pre class="code-block"><code id="gurobi-python-code">import gurobipy as gp
+from gurobipy import GRB
+
+def obtener_todas_las_92_soluciones():
+    N = 8
+    model = gp.Model("8_Reinas_Todas_las_Soluciones")
+
+    # Configurar Solution Pool para encontrar TODAS las 92 soluciones
+    model.Params.PoolSearchMode = 2  # Búsqueda exhaustiva de soluciones factibles
+    model.Params.PoolSolutions = 100 # Almacenar hasta 100 soluciones
+
+    # Variables binarias x[i,j] in {0,1}
+    x = model.addVars(N, N, vtype=GRB.BINARY, name="x")
+
+    # Función objetivo: Maximizar reinas colocadas
+    model.setObjective(x.sum(), GRB.MAXIMIZE)
+
+    # Restricciones de Filas y Columnas
+    for i in range(N):
+        model.addConstr(gp.quicksum(x[i, j] for j in range(N)) == 1)
+    for j in range(N):
+        model.addConstr(gp.quicksum(x[i, j] for i in range(N)) == 1)
+
+    # Restricciones de Diagonales y Anti-diagonales
+    for k in range(-(N - 1), N):
+        model.addConstr(gp.quicksum(x[i, j] for i in range(N) for j in range(N) if i - j == k) <= 1)
+    for k in range(2 * N - 1):
+        model.addConstr(gp.quicksum(x[i, j] for i in range(N) for j in range(N) if i + j == k) <= 1)
+
+    # Resolver con Gurobi
+    model.optimize()
+
+    # Extraer las 92 soluciones encontradas por el Solution Pool
+    num_soluciones = model.SolCount
+    print(f"\n¡Se encontraron {num_soluciones} soluciones distintas con Gurobi Solution Pool!\n")
+
+    for s in range(num_soluciones):
+        model.Params.SolutionNumber = s
+        print(f"--- Solución {s+1} de {num_soluciones} ---")
+        for i in range(N):
+            row = ["👑" if x[i, j].Xn > 0.5 else "·" for j in range(N)]
+            print(" ".join(row))
+        print()
+
+if __name__ == "__main__":
+    obtener_todas_las_92_soluciones()</code></pre>
+                    </div>
+
+                    <!-- Live Gurobi Simulation Console -->
+                    <div class="card console-card">
+                        <div class="console-header">
+                            <span class="card-title"><i data-lucide="play-circle"></i> Ejecución Interactiva del Solver Gurobi</span>
+                        </div>
+                        <div class="console-actions-bar">
+                            <button id="btn-run-gurobi" class="btn btn-primary"><i data-lucide="play"></i> Ejecutar Gurobi Pool</button>
+                            <div class="gurobi-load-group">
+                                <label for="gurobi-sol-select">Seleccionar Solución:</label>
+                                <select id="gurobi-sol-select" class="sol-dropdown" disabled></select>
+                                <button id="btn-load-gurobi-sol" class="btn btn-secondary" disabled><i data-lucide="upload"></i> Cargar en Tablero</button>
+                            </div>
+                        </div>
+                        <div class="console-output-container">
+                            <pre id="gurobi-console" class="console-output">Haga clic en "Ejecutar Gurobi Pool" para simular la búsqueda de las 92 soluciones del modelo PLE con Gurobi Solution Pool...</pre>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Theoretical Info Modal / Footer -->
+        <footer class="info-section card">
+            <div class="info-header">
+                <h2><i data-lucide="book-open"></i> Resumen Académico: Investigación de Operaciones I</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-box">
+                    <h3><i data-lucide="help-circle"></i> ¿Por qué usarse Programación Lineal Entera?</h3>
+                    <p>Aunque el problema de las 8 reinas se enseña habitualmente con algoritmos de <em>backtracking</em>, la formulación como **PLE 0-1** demuestra cómo los solucionadores comerciales (como Gurobi, CPLEX o SCIP) resuelven combinatoria mediante planos de corte y *Branch-and-Bound*.</p>
+                </div>
+                <div class="info-box">
+                    <h3><i data-lucide="layers"></i> Rendimiento de Solucionadores</h3>
+                    <p>Mientras que la búsqueda exhaustiva prueba hasta $64^8 \approx 2.8 \times 10^{14}$ posiciones, el presolve de Gurobi elimina simetrías y resuelve el modelo de 8 reinas en menos de <strong>0.01 segundos</strong>.</p>
+                </div>
+                <div class="info-box">
+                    <h3><i data-lucide="git-branch"></i> Extensión a N Reinas</h3>
+                    <p>La formulación PLE escala a tableros de $N \times N$ de cualquier tamaño simplemente cambiando el parámetro $N$ en las sumatorias y rangos de las diagonales.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
