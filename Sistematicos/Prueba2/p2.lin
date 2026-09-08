@@ -1,0 +1,24 @@
+9.3,1,0,1000,(untitled)
+"POM for Windows 5.3 Build 177 Taylor edition 12"
+1,1,0,0,0,0,0
+0,1,0,0,1,0,0
+2,False,0,0,0,0,0,0
+3,5
+""
+"X1"
+"X2"
+"X3"
+" "
+"RHS"
+"Maximize"
+"Constraint 1"
+"Constraint 2"
+"Constraint 3"
+5
+Maximize, 0, 110, 150, 120, 0, 0,
+Constraint 1, 0, 1, 1, 1, 1, 100,
+Constraint 2, 0, 4, 6, 3, 1, 480,
+Constraint 3, 0, 20, 10, 15, 1, 1500,
+-1, -1
+done
+""

@@ -14,7 +14,7 @@
 \subtitle{Método Simplex}
 \author[Ricardo Largaespada]{Ricardo Jesús Largaespada Fernández}
 \institute[UNI]{Ingeniería de Sistemas, DACTIC, UNI}
-\date{01 de Septiembre, 2025}
+\date{17 de agosto, 2026}
 
 \newenvironment<>{varblock}[2][.9\textwidth]{%
   \setlength{\textwidth}{#1}
@@ -311,20 +311,20 @@
     \]
     \item La primera iteración:
     \[
-    \begin{array}{c|cccc|c}
-    & x_1 & x_2 & x_3 & x_4 & RHS \\
+    \begin{array}{cccc|c}
+    x_1 & x_2 & x_3 & x_4 & RHS \\
     \hline
-    -1 & 0 & 0 & 0 & 0 & 0 \\
-    1 & -1 & 1 & 1 & 0 & x_3 = 1 \\
-    2 & -1 & 0 & 1 & 1 & x_4 = 4 \\
+    -1 & 0 & 0 & 0 & 0 \\
+    1 & -1 & 1 & 0 & x_3 = 1 \\
+    2 & -1 & 0 & 1 & x_4 = 4 \\
     \end{array}
     \quad \Rightarrow \quad
-    \begin{array}{c|cccc|c}
-    & x_1 & x_2 & x_3 & x_4 & RHS \\
+    \begin{array}{cccc|c}
+    x_1 & x_2 & x_3 & x_4 & RHS \\
     \hline
-    0 & -1 & 1 & 0 & 1 & 1 \\
-    1 & -1 & 1 & 1 & 0 & x_1 = 1 \\
-    0 & 1 & -2 & 1 & 1 & x_4 = 2 \\
+    0 & -1 & 1 & 0 & 1 \\
+    1 & -1 & 1 & 0 & x_1 = 1 \\
+    0 & 1 & -2 & 1 & x_4 = 2 \\
     \end{array}
     \]
 \end{itemize}
@@ -335,20 +335,20 @@
 \begin{itemize}
     \item La segunda iteración:
     \[
-    \begin{array}{c|cccc|c}
-    & x_1 & x_2 & x_3 & x_4 & RHS \\
+    \begin{array}{cccc|c}
+    x_1 & x_2 & x_3 & x_4 & RHS \\
     \hline
-    0 & -1 & 1 & 0 & 1 & 1 \\
-    1 & -1 & 1 & 1 & 0 & x_1 = 1 \\
-    0 & 1 & -2 & 1 & 1 & x_4 = 2 \\
+    0 & -1 & 1 & 0 & 1 \\
+    1 & -1 & 1 & 0 & x_1 = 1 \\
+    0 & 1 & -2 & 1 & x_4 = 2 \\
     \end{array}
     \quad \Rightarrow \quad
-    \begin{array}{c|cccc|c}
-    & x_1 & x_2 & x_3 & x_4 & RHS \\
+    \begin{array}{cccc|c}
+    x_1 & x_2 & x_3 & x_4 & RHS \\
     \hline
-    0 & 0 & -1 & 1 & 3 & x_1 = 3 \\
-    1 & 0 & -1 & 1 & 1 & x_2 = 2 \\
-    0 & 1 & -2 & 1 & 1 & x_4 = 2 \\
+    0 & 0 & -1 & 1 & 3 \\
+    1 & 0 & -1 & 1 & x_1 = 3 \\
+    0 & 1 & -2 & 1 & x_2 = 2 \\
     \end{array}
     \]
     \item ¿Cómo podemos realizar la tercera iteración? ¡La prueba de la razón falla!
@@ -399,5 +399,26 @@
 \end{itemize}
 \end{frame}
 
+\begin{frame}[shrink=15]{Resumen: Fundamentos del Método Simplex}
 
+\begin{block}{1. Equivalencia Teórica y Geométrica}
+\begin{itemize}
+    \item \textbf{Forma estándar:} $\min/\max \, c^T x \quad \text{s.a.} \quad Ax = b, \; x \geq 0, \; b \geq 0$.
+    \item \textbf{Puntos extremos $\iff$ SBF:} Buscar el óptimo global equivale a evaluar únicamente las \textbf{Soluciones Básicas Factibles} ($n-m$ variables en $0$, $x_B = A_B^{-1}b \geq 0$).
+\end{itemize}
+\end{block}
+
+\begin{block}{2. Dinámica del Algoritmo (Paso a Paso)}
+\begin{enumerate}
+    \item \textbf{Variable entrante:} Variable no básica con potencial de mejora (coeficiente más favorable en la fila 0).
+    \item \textbf{Variable saliente:} Determinada por la \textbf{regla de la razón mínima}:
+    \[
+    \min_{i \in B, \, \bar{a}_{ik} > 0} \left\{ \frac{\bar{b}_i}{\bar{a}_{ik}} \right\}
+    \]
+    \item \textbf{Pivoteo (Operaciones de fila):} Restaurar la matriz identidad en las columnas básicas y ceros en la fila 0.
+    \item \textbf{Criterio de parada:} Cuando ninguna variable no básica permita mejorar el valor de $z$, la SBF actual es \textbf{óptima}.
+\end{enumerate}
+\end{block}
+
+\end{frame}
 \end{document}

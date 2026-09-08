@@ -7,6 +7,7 @@
 \usepackage{microtype}
 \usepackage{newpxtext,newpxmath} % Palatino + matemáticas
 \usepackage[a4paper,margin=1in]{geometry}
+\usepackage{wallpaper}
 
 % --------- Matemática y utilidades -------
 \usepackage{amsmath,mathtools} % (sin amssymb para evitar conflicto)
@@ -55,11 +56,21 @@
 
 % --- Entorno de solución con fondo distinto al de 'problema' ---
 % 'problema' usa colback=gray!2!white; aquí usamos un azul muy claro
-\newenvironment{solucion}[1][]%
-{\begin{tcolorbox}[title=Solución, breakable,
-  colback=accent!6!white, colframe=accent!80!black,
-  boxrule=0.6pt, fonttitle=\bfseries, #1]}%
-{\end{tcolorbox}}
+\usepackage{environ}
+\newif\ifmostrarsoluciones
+\mostrarsolucionestrue % Cambie a \mostrarsolucionesfalse para mostrar las soluciones
+
+\ifmostrarsoluciones
+  \NewEnviron{solucion}[1][]{%
+    \begin{tcolorbox}[title=Solución, breakable,
+      colback=accent!6!white, colframe=accent!80!black,
+      boxrule=0.6pt, fonttitle=\bfseries, #1]%
+      \BODY
+    \end{tcolorbox}%
+  }
+\else
+  \NewEnviron{solucion}[1][]{}
+\fi
 
 % --------- Título ------------------------
 \title{\textbf{Problemas de Programación Lineal}}
@@ -67,6 +78,7 @@
 \date{\today}
 
 \begin{document}
+\CenterWallPaper{1}{fondo.pdf}
 \maketitle
 \thispagestyle{fancy}
 

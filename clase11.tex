@@ -1,0 +1,200 @@
+\documentclass[11pt,letterpaper]{exam}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{top=3cm,bottom=2cm,left=2cm,right=2cm,headheight=1.5cm,headsep=0.5cm}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{colortbl}
+
+\author{Ricardo Largaespada}
+\date{\today}
+\title{Programación Lineal: Solver, POM-QM y Gurobipy}
+
+\pagestyle{headandfoot}
+
+% Header: \smash hace que el logo flote sin empujar el cuerpo hacia abajo
+\lhead{\smash{\includegraphics[height=1.2cm]{logouni.png}}}
+\chead{}
+\rhead{}
+\footrule
+\lfoot{Ricardo Largaespada}
+\cfoot{Programación Lineal: Solver, POM-QM y Gurobipy}
+\rfoot{\today\ | P\'ag. \thepage}
+\definecolor{rowlight}{RGB}{245, 248, 252}
+
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{Universidad Nacional de Ingeniería}}\\[1mm]
+    {\large \textbf{Departamento de Ingeniería de Sistemas}}\\[1mm]
+    {\sc \textbf{Actividad de Aprendizaje | Programación Lineal}}
+\end{center}
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\textwidth}{|>{\columncolor{rowlight}\bfseries}p{4.2cm}|X|}
+\hline
+Nombre de la Actividad & \textbf{Laboratorio Práctico: Resolución y Análisis Comparativo de Modelos de Programación Lineal con Solver, POM-QM y Gurobi/Python} \\
+\hline
+Objetivo de aprendizaje & Formular modelos canónicos de Programación Lineal continua e implementarlos computacionalmente en tres herramientas: \textbf{Solver de Microsoft Excel}, \textbf{POM-QM for Windows} y \textbf{Gurobi Optimizer} (vía la librería \texttt{gurobipy} en Python), contrastando analíticamente los vectores solución, valores óptimos, holguras y el estado de utilización de los recursos.\\[2mm]
+& \textbf{Resultados de aprendizaje específicos:}
+\begin{enumerate}[label=\alph*.,leftmargin=*,noitemsep,topsep=2pt]
+    \item Construir formalmente el modelo matemático (variables de decisión, función objetivo, restricciones tecnológicas y no negatividad).
+    \item Implementar matrices de cálculo y resolver mediante el motor \textit{Simplex LP} de Solver, obteniendo el informe de respuestas.
+    \item Configurar el módulo de \textit{Linear Programming} en POM-QM para obtener tablas de solución óptima y holguras.
+    \item Codificar el modelo en Python usando \texttt{gurobipy}, manipulando los objetos \texttt{Model}, \texttt{addVar}, \texttt{setObjective} y \texttt{addConstr}.
+    \item Elaborar una discusión comparativa de resultados e interpretar el estado de los recursos (cuellos de botella y holguras).
+\end{enumerate} \\
+\hline
+Modalidad y Organización & \textbf{Trabajo Individual:} Cada estudiante resolverá los 3 problemas de forma autónoma y elaborará su propio reporte con evidencias digitales. \\
+\hline
+Puntaje & \textbf{5 puntos} (Evaluación Sumativa de Laboratorio). \\
+\hline
+Pasos para realizar la actividad & 
+\begin{enumerate}[leftmargin=*,noitemsep,topsep=2pt]
+    \item \textbf{Formulación matemática canónica:} Redactar con rigor algebraico las variables (con unidades), la función objetivo y las restricciones de cada problema.
+    \item \textbf{Resolución en Excel (Solver):} Estructurar la hoja de cálculo con celdas cambiantes y fórmulas \texttt{SUMAPRODUCTO}. Configurar Solver en método \textbf{Simplex LP}, resolver y generar el \textbf{Informe de Respuestas}.
+    \item \textbf{Resolución en POM-QM:} Ingresar la matriz en el módulo \textit{Linear Programming}, resolver y capturar la ventana de resultados principales (\textit{Linear Programming Results}).
+    \item \textbf{Resolución en Python (Gurobi):} Escribir el script en Python usando \texttt{gurobipy}. Definir variables continuas con límite inferior 0, función objetivo y restricciones nombradas. Ejecutar \texttt{optimize()} e imprimir variables y valor objetivo (\texttt{var.x}, \texttt{objVal}).
+    \item \textbf{Cuadro comparativo y discusión:} Contrastar los valores óptimos obtenidos en las tres herramientas e interpretar las holguras y cuellos de botella.
+    \item \textbf{Consolidación en PDF:} Integrar formulación, código fuente, capturas nítidas de evidencias y conclusiones en un único documento PDF individual nombrado como \texttt{LAB\_PL\_PrimerNombre\_PrimerApellido.pdf}.
+\end{enumerate} \\
+\hline
+Tiempo de realización & \textbf{4 a 5 horas} (Estimado de trabajo autónomo, modelado, implementación computacional y redacción del reporte). \\
+\hline
+Criterios de evaluación & \textbf{Total: 5 puntos}
+\begin{itemize}[leftmargin=*,noitemsep,topsep=2pt]
+    \item \textbf{Formulación analítica (1.0 pto):} Definición precisa de variables con unidades, función objetivo y restricciones completas para los 3 problemas.
+    \item \textbf{Evidencia en Excel Solver (1.0 pto):} Hoja estructurada, configuración correcta de Simplex LP e inclusión del informe de respuestas.
+    \item \textbf{Evidencia en POM-QM (1.0 pto):} Matrices correctas y capturas legibles de la tabla de resultados óptimos y holguras.
+    \item \textbf{Evidencia en Gurobi / Python (1.0 pto):} Código funcional y limpio con \texttt{gurobipy}, ejecución exitosa y captura del log de optimización en consola.
+    \item \textbf{Discusión comparativa y reporte PDF (1.0 pto):} Tabla comparativa entre herramientas, interpretación de recursos agotados, orden y entrega en PDF.
+\end{itemize} \\
+\hline
+\end{tabularx}
+\endgroup
+
+\newpage
+
+\qformat{\textbf{Problema \thequestion: \thequestiontitle}\dotfill}
+\renewcommand{\thepartno}{\alph{partno}}
+\renewcommand{\partlabel}{\textbf{(\thepartno)}}
+
+\begin{questions}
+
+    \titledquestion{Mix de Fabricación de Equipos de Red (Maximización)}
+    Una empresa manufacturera tecnológica ensambla tres tipos de equipos para infraestructura de telecomunicaciones: \textbf{Enrutador Básico ($x_1$)}, \textbf{Conmutador Gestionado ($x_2$)} y \textbf{Firewall Empresarial ($x_3$)}. El proceso productivo requiere horas en tres departamentos técnicos: Ensamblaje de circuitos, Soldadura de precisión y Pruebas de certificación. Además, cada equipo requiere microcontroladores especializados, de los cuales se tiene un inventario estrictamente limitado para el período de producción.
+    
+    Los requerimientos unitarios, la disponibilidad total de recursos y las utilidades netas por unidad se resumen en la siguiente tabla:
+    
+    \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Departamento / Componente} & \textbf{Enrutador ($x_1$)} & \textbf{Conmutador ($x_2$)} & \textbf{Firewall ($x_3$)} & \textbf{Capacidad Disponible} \\
+    \midrule
+    Ensamblaje (horas)              & 1.5 & 2.0 & 4.0 & 600 horas \\
+    Soldadura (horas)               & 2.0 & 3.0 & 2.5 & 750 horas \\
+    Pruebas de Calidad (horas)      & 1.0 & 1.5 & 3.0 & 450 horas \\
+    Microcontroladores (unidades)   & 2   & 3   & 5   & 1100 unidades \\
+    \midrule
+    \textbf{Utilidad Unitaria (\$)} & \textbf{\$120} & \textbf{\$180} & \textbf{\$320} & \\
+    \bottomrule
+    \end{tabular}
+    \end{center}
+    
+    Por requerimientos comerciales de contrato previo, se deben ensamblar obligatoriamente al menos 50 unidades del Enrutador Básico ($x_1 \ge 50$).
+    
+    \begin{parts}
+        \part Formule explícitamente el modelo matemático canónico de Programación Lineal (definición de variables, función objetivo, restricciones tecnológicas, de demanda y de no negatividad).
+        \part Implemente y resuelva el modelo en \textbf{Microsoft Excel con Solver}, configurando el motor \textit{Simplex LP}. Adjunte captura de la ventana de parámetros de Solver y del Informe de Respuestas generado.
+        \part Configure y resuelva el problema en \textbf{POM-QM for Windows}. Adjunte captura de la tabla principal de resultados (\textit{Linear Programming Results}).
+        \part Codifique el modelo en \textbf{Python} utilizando la librería \texttt{gurobipy}. Utilice variables continuas (\texttt{GRB.CONTINUOUS}), asigne nombres descriptivos a las restricciones y muestre en el PDF tanto el código fuente como el log de optimización generado por Gurobi con los valores de las variables y $Z^*$.
+        \part Construya una tabla comparativa con los valores óptimos ($x_1^*, x_2^*, x_3^*, Z^*$) obtenidos en las 3 herramientas e interprete cuáles departamentos representan cuellos de botella para la empresa.
+    \end{parts}
+
+    \vspace{0.6cm}
+
+    \titledquestion{Mezcla de Alimento Balanceado de Mínimo Costo (Minimización)}
+    Una planta de nutrición animal requiere preparar un lote homogéneo de concentrado balanceado de exactamente \textbf{1000 kg} utilizando cuatro ingredientes disponibles: Maíz Molido ($x_1$), Harina de Soya ($x_2$), Salvado de Trigo ($x_3$) y Suplemento Vitamínico-Mineral ($x_4$). La formulación resultante debe garantizar estándares nutricionales mínimos de Proteína Cruda, Carbohidratos y Fósforo, pero manteniendo el contenido de Fibra dentro de un tope máximo tolerable.
+    
+    La composición porcentual por kilogramo de cada ingrediente, sus costos unitarios de adquisición y las exigencias para el lote completo se detallan a continuación:
+    
+    \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{lccccc}
+    \toprule
+    \textbf{Nutriente} & \textbf{Maíz ($x_1$)} & \textbf{Soya ($x_2$)} & \textbf{Salvado ($x_3$)} & \textbf{Suplemento ($x_4$)} & \textbf{Requisito del Lote} \\
+    \midrule
+    Proteína (\%)      & 9\%   & 44\%  & 14\%  & 10\%  & $\ge$ 200 kg (20\%) \\
+    Fibra (\%)         & 2\%   & 6\%   & 12\%  & 1\%   & $\le$ 70 kg (máx. 7\%) \\
+    Carbohidratos (\%) & 70\%  & 30\%  & 55\%  & 5\%   & $\ge$ 450 kg (45\%) \\
+    Fósforo (\%)       & 0.3\% & 0.6\% & 1.0\% & 6.0\% & $\ge$ 12 kg (1.2\%) \\
+    \midrule
+    \textbf{Costo por kg (\$)} & \textbf{\$0.35} & \textbf{\$0.85} & \textbf{\$0.28} & \textbf{\$1.60} & \\
+    \bottomrule
+    \end{tabular}
+    \end{center}
+    
+    Tenga en cuenta que el lote final debe totalizar exactamente 1000 kg ($\sum_{j=1}^4 x_j = 1000$).
+    
+    \begin{parts}
+        \part Formule el modelo algebraico de minimización de costos, expresando claramente la restricción de igualdad del lote y las desigualdades nutricionales.
+        \part Resuelva el modelo en \textbf{Microsoft Excel (Solver)} empleando \textit{Simplex LP}. Adjunte captura de la hoja de cálculo resuelta y del Informe de Respuestas.
+        \part Ingrese el modelo en \textbf{POM-QM for Windows} respetando el sentido de optimización y los signos de restricción. Adjunte captura de la ventana \textit{Linear Programming Results}.
+        \part Implemente el modelo en \textbf{Python con \texttt{gurobipy}}, declarando la función objetivo con \texttt{GRB.MINIMIZE}. Imprima el desglose del costo mínimo total y la cantidad en kilogramos a mezclar de cada ingrediente.
+        \part Analice la composición porcentual final del lote y determine qué ingredientes no conviene incorporar en la mezcla final ($x_j^* = 0$) y cuáles nutrientes quedaron con holgura o excedente sobre el requerimiento fijado.
+    \end{parts}
+
+    \vspace{0.6cm}
+
+    \titledquestion{Asignación de Presupuesto en Canales de Marketing Digital (Maximización con Cotas)}
+    El departamento de sistemas e inteligencia comercial de una plataforma de comercio electrónico debe distribuir un presupuesto trimestral de \textbf{\$45,000} entre cuatro canales de captación: Publicidad en Redes Sociales ($x_1$), Anuncios en Motores de Búsqueda ($x_2$), Campañas en Video Streaming ($x_3$) y Campañas de Correo Automatizado ($x_4$).
+    
+    Se conoce la tasa estimada de conversión en clientes potenciales (\textit{leads} calificados) por cada dólar invertido en cada medio, así como el consumo de horas de soporte técnico del personal de TI para el mantenimiento y automatización de las campañas:
+    
+    \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{lccccc}
+    \toprule
+    \textbf{Parámetro} & \textbf{Redes ($x_1$)} & \textbf{Buscadores ($x_2$)} & \textbf{Video ($x_3$)} & \textbf{Email ($x_4$)} & \textbf{Límite Disponible} \\
+    \midrule
+    Leads generados (por \$1 gastado) & 2.8 & 3.5 & 4.2 & 1.8 & -- \\
+    Horas TI requeridas (por cada \$100)& 0.20 & 0.15 & 0.35 & 0.10 & $\le$ 110 horas \\
+    Inversión Mínima requerida (\$)    & \$5,000 & \$8,000 & \$4,000 & \$2,000 & Requisitos mínimos \\
+    Inversión Máxima permitida (\$)    & \$18,000& \$20,000& \$12,000& \$8,000 & Cotas superiores \\
+    \bottomrule
+    \end{tabular}
+    \end{center}
+    
+    Adicionalmente, se establecen dos políticas corporativas:
+    \begin{itemize}[noitemsep,topsep=1pt]
+        \item El gasto total sumado de los cuatro canales no puede sobrepasar el presupuesto total de \$45,000 ($\sum_{j=1}^4 x_j \le 45000$).
+        \item Por diversificación de riesgo, la suma invertida en Buscadores ($x_2$) y Video ($x_3$) no puede superar el 60\% del total del presupuesto asignado (\$27,000).
+    \end{itemize}
+    
+    \begin{parts}
+        \part Desarrolle la formulación matemática canónica completa especificando las cotas inferiores y superiores para cada canal.
+        \part Resuelva el problema en \textbf{Microsoft Excel (Solver)}. Adjunte capturas donde se observe la inclusión de las cotas bilaterales y la restricción conjunta.
+        \part Ejecute la resolución en \textbf{POM-QM for Windows}. Adjunte capturas de los resultados óptimos y los valores de holgura (\textit{slack/surplus}) de cada restricción.
+        \part Implemente el modelo en \textbf{Python mediante \texttt{gurobipy}}. Utilice el parámetro \texttt{lb} en \texttt{addVar} para las cotas inferiores y/o agregue las cotas superiores como restricciones explícitas o mediante \texttt{ub}. Muestre el código y la salida de consola con la solución óptima.
+        \part Elabore un cuadro sinóptico final que verifique la concordancia de resultados entre Solver, POM-QM y Gurobi, redactando una recomendación sobre la asignación del presupuesto y el uso de las horas de soporte de TI.
+    \end{parts}
+
+\end{questions}
+
+\end{document}

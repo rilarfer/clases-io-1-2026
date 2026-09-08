@@ -6,7 +6,8 @@
 \usepackage[utf8]{inputenc}
 \usepackage{microtype}
 \usepackage{newpxtext,newpxmath} % Palatino + matemáticas
-\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[a4paper,top=0.5in,bottom=0.5in,left=0.55in,right=0.55in]{geometry}
+\setlength{\parindent}{0pt}
 
 % --------- Matemática y utilidades -------
 \usepackage{amsmath,mathtools}
@@ -33,13 +34,18 @@
 
 % --------- Tablas bonitas ----------------
 \usepackage{booktabs,tabularx}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.0}
+\setlength{\arraycolsep}{2.5pt}
 
 % --------- Cajas para "Problema" ---------
 \usepackage[most]{tcolorbox}
 \tcbset{
-  boxsep=5pt,
-  arc=2mm,
+  boxsep=3pt,
+  arc=1.5mm,
+  top=1.5pt,
+  bottom=1.5pt,
+  before=\vspace{2pt},
+  after=\vspace{2pt},
   colback=gray!2!white,
   colframe=accent!60!black,
   boxrule=0.6pt
@@ -50,13 +56,13 @@
 }{prob}
 
 % --------- Título ------------------------
-\title{\textbf{Problemas de Programación Lineal}}
-\author{Ricardo Largaespada}
-\date{\today}
-
 \begin{document}
-\maketitle
 \thispagestyle{fancy}
+\begin{center}
+  {\Large\bfseries Problemas de Programación Lineal} \\[0.2em]
+  \large Ricardo Largaespada \quad -- \quad \today
+\end{center}
+\vspace{0.1em}
 
 \begin{problema}{Proyecto multi-recurso (3 variables)}{}
 Un ingeniero de sistemas debe decidir cuántos \emph{lotes de tareas} desarrollar de tres proyectos (\textbf{P1}, \textbf{P2}, \textbf{P3}). Cada lote requiere horas de \textbf{Programación}, \textbf{Pruebas} e \textbf{Implementación}. El beneficio unitario por lote es \$60 para P1, \$50 para P2 y \$55 para P3. Las disponibilidades de horas son 18 (Programación), 8 (Pruebas) y 14 (Implementación).
@@ -84,7 +90,7 @@ Un ingeniero tiene 100 horas disponibles para distribuir entre tres proyectos: \
 \[
 \begin{array}{|c|c|c|c|c|}
 \hline
- & \textbf{Proyecto A} & \textbf{Proyecto B} & \textbf{Proyecto C} & \textbf{Disponibilidad / Límite} \\
+ & \textbf{Proyecto A} & \textbf{Proyecto B} & \textbf{Proyecto C} & \textbf{Límite/Disp.} \\
 \hline
 \textbf{Tiempo total (h)} & 1 & 1 & 1 & 100 \\
 \textbf{Recursos (USD/h)} & 4 & 6 & 3 & 480 \\

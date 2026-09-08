@@ -52,10 +52,12 @@
 \begin{frame}{Límites Superiores de un Problema de Maximización}
     \textbf{Considera el siguiente PL:}
     \[
-    z^* = \max \quad 4x_1 + 5x_2 + 8x_3 \\
-    \text{s.a.} \quad x_1 + 2x_2 + 3x_3 \leq 6 \\
-    2x_1 + x_2 + 2x_3 \leq 4 \\
-    x_1 \geq 0, \quad x_2 \geq 0, \quad x_3 \geq 0.
+    \begin{aligned}
+    z^* = \max \quad & 4x_1 + 5x_2 + 8x_3 \\
+    \text{s.a.} \quad & x_1 + 2x_2 + 3x_3 \leq 6 \\
+    & 2x_1 + x_2 + 2x_3 \leq 4 \\
+    & x_1 \geq 0, \quad x_2 \geq 0, \quad x_3 \geq 0.
+    \end{aligned}
     \]
     
     \vspace{0.3cm}
@@ -78,17 +80,21 @@
 \begin{frame}{Límites Superiores de un Problema de Maximización}
     \textbf{¿Cómo encontrar un límite superior de \( z^* \) para el siguiente problema?}
     \[
-    z^* = \max \quad 4x_1 + 5x_2 + 8x_3 \\
-    \text{s.a.} \quad x_1 + 2x_2 + 3x_3 \leq 6 \\
-    2x_1 + x_2 + 2x_3 \leq 4 \\
-    x_1 \geq 0, \quad x_2 \geq 0, \quad x_3 \geq 0.
+    \begin{aligned}
+    z^* = \max \quad & 4x_1 + 5x_2 + 8x_3 \\
+    \text{s.a.} \quad & x_1 + 2x_2 + 3x_3 \leq 6 \\
+    & 2x_1 + x_2 + 2x_3 \leq 4 \\
+    & x_1 \geq 0, \quad x_2 \geq 0, \quad x_3 \geq 0.
+    \end{aligned}
     \]
     
     \vspace{0.3cm}
     \textbf{¿Qué tal esto? Multipliquemos la primera restricción por 2, y la segunda por 1, y luego sumémoslas:}
     \[
-    2(x_1 + 2x_2 + 3x_3) + (2x_1 + x_2 + 2x_3) \leq 2 \times 6 + 4 \\
-    \Rightarrow 4x_1 + 5x_2 + 8x_3 \leq 16.
+    \begin{aligned}
+    & 2(x_1 + 2x_2 + 3x_3) + (2x_1 + x_2 + 2x_3) \leq 2 \times 6 + 4 \\
+    & \Rightarrow 4x_1 + 5x_2 + 8x_3 \leq 16.
+    \end{aligned}
     \]
 
     \vspace{0.3cm}
@@ -102,19 +108,22 @@
 \begin{frame}{Límites Superiores de un Problema de Maximización}
     \textbf{¿Cómo encontrar un límite superior de \( z^* \) para este problema?}
     \[
-    z^* = \max \quad \textcolor{blue}{3x_1} + \textcolor{blue}{4x_2} + 8x_3 \\
-    \text{s.a.} \quad x_1 + 2x_2 + 3x_3 \leq 6 \\
-    2x_1 + x_2 + 2x_3 \leq 4 \\
-    x_1 \geq 0, \quad x_2 \geq 0, \quad x_3 \geq 0.
+    \begin{aligned}
+    z^* = \max \quad & \textcolor{blue}{3x_1} + \textcolor{blue}{4x_2} + 8x_3 \\
+    \text{s.a.} \quad & x_1 + 2x_2 + 3x_3 \leq 6 \\
+    & 2x_1 + x_2 + 2x_3 \leq 4 \\
+    & x_1 \geq 0, \quad x_2 \geq 0, \quad x_3 \geq 0.
+    \end{aligned}
     \]
 
     \vspace{0.3cm}
     \textbf{16 también es un límite superior:}
     \[
-    3x_1 + 4x_2 + 8x_3 \\
-    \leq 4x_1 + 5x_2 + 8x_3 \quad \text{(porque \( x_1 \geq 0, \, x_2 \geq 0 \))} \\
-    = 2(x_1 + 2x_2 + 3x_3) + (2x_1 + x_2 + 2x_3) \\
-    \leq 2 \times 6 + 4 = 16.
+    \begin{aligned}
+    3x_1 + 4x_2 + 8x_3 & \leq 4x_1 + 5x_2 + 8x_3 \quad \text{(porque \( x_1 \geq 0, \, x_2 \geq 0 \))} \\
+    & = 2(x_1 + 2x_2 + 3x_3) + (2x_1 + x_2 + 2x_3) \\
+    & \leq 2 \times 6 + 4 = 16.
+    \end{aligned}
     \]
 
     \vspace{0.3cm}
@@ -123,10 +132,12 @@
 
 \begin{frame}{¿Mejores Límites Superiores?}
     \[
-    z^* = \max \quad \textcolor{blue}{3x_1} + \textcolor{blue}{4x_2} + 8x_3 \\
-    \text{s.a.} \quad x_1 + 2x_2 + 3x_3 \leq 6 \\
-    2x_1 + x_2 + 2x_3 \leq 4 \\
-    x_1 \geq 0, \quad x_2 \geq 0, \quad x_3 \geq 0.
+    \begin{aligned}
+    z^* = \max \quad & \textcolor{blue}{3x_1} + \textcolor{blue}{4x_2} + 8x_3 \\
+    \text{s.a.} \quad & x_1 + 2x_2 + 3x_3 \leq 6 \\
+    & 2x_1 + x_2 + 2x_3 \leq 4 \\
+    & x_1 \geq 0, \quad x_2 \geq 0, \quad x_3 \geq 0.
+    \end{aligned}
     \]
 
     \vspace{0.3cm}
@@ -196,17 +207,21 @@
 \begin{frame}{Variables No Positivas o Variables Libres}
     \textbf{Supongamos que las variables no son todas no negativas:}
     \[
-    z^* = \max \quad 3x_1 + \textcolor{blue}{4x_2} + 8x_3 \\
-    \text{s.a.} \quad x_1 + 2x_2 + 3x_3 \leq 6 \\
-    2x_1 + x_2 + 2x_3 \leq 4 \\
-    x_1 \geq 0, \quad x_2 \leq 0, \quad x_3 \quad \text{\textcolor{blue}{libre}}.
+    \begin{aligned}
+    z^* = \max \quad & 3x_1 + \textcolor{blue}{4x_2} + 8x_3 \\
+    \text{s.a.} \quad & x_1 + 2x_2 + 3x_3 \leq 6 \\
+    & 2x_1 + x_2 + 2x_3 \leq 4 \\
+    & x_1 \geq 0, \quad x_2 \leq 0, \quad x_3 \quad \text{\textcolor{blue}{libre}}.
+    \end{aligned}
     \]
 
     \vspace{0.3cm}
     \textbf{Si queremos:}
     \[
-    3x_1 + \quad \textcolor{blue}{4x_2} + \quad 8x_3 \\
-    \leq \quad (y_1 + 2y_2)x_1 \quad + \quad (2y_1 + y_2)x_2 \quad + \quad (3y_1 + 2y_2)x_3,
+    \begin{aligned}
+    & 3x_1 + \quad \textcolor{blue}{4x_2} + \quad 8x_3 \\
+    & \leq \quad (y_1 + 2y_2)x_1 \quad + \quad (2y_1 + y_2)x_2 \quad + \quad (3y_1 + 2y_2)x_3,
+    \end{aligned}
     \]
 
     \vspace{0.3cm}
@@ -262,10 +277,12 @@
 \begin{frame}{Restricciones de No Menor Que y de Igualdad}
     \textbf{Supongamos que las restricciones no son todas “\(\leq\)”:}
     \[
-    z^* = \max \quad 3x_1 + \textcolor{blue}{4x_2} + 8x_3 \\
-    \text{s.a.} \quad x_1 + 2x_2 + 3x_3 \quad \text{\textcolor{blue}{$\geq$}} \quad 6 \\
-    2x_1 + x_2 + 2x_3 \quad \text{\textcolor{blue}{$=$}} \quad 4 \\
-    x_1 \geq 0, \quad x_2 \leq 0, \quad x_3 \quad \text{libre}.
+    \begin{aligned}
+    z^* = \max \quad & 3x_1 + \textcolor{blue}{4x_2} + 8x_3 \\
+    \text{s.a.} \quad & x_1 + 2x_2 + 3x_3 \quad \text{\textcolor{blue}{$\geq$}} \quad 6 \\
+    & 2x_1 + x_2 + 2x_3 \quad \text{\textcolor{blue}{$=$}} \quad 4 \\
+    & x_1 \geq 0, \quad x_2 \leq 0, \quad x_3 \quad \text{libre}.
+    \end{aligned}
     \]
 
     \vspace{0.3cm}
@@ -398,10 +415,11 @@
     \vspace{0.3cm}
     \textbf{Nota que:}
     \[
-    3x_1 + 4x_2 + 8x_3 \\
-    \geq (y_1 + 2y_2)x_1 + (2y_1 + y_2)x_2 + (3y_1 + 2y_2)x_3 \\
-    \geq (x_1 + 2x_2 + 3x_3)y_1 + (2x_1 + x_2 + 2x_3)y_2 \\
-    \geq 6y_1 + 4y_2.
+    \begin{aligned}
+    3x_1 + 4x_2 + 8x_3 & \geq (y_1 + 2y_2)x_1 + (2y_1 + y_2)x_2 + (3y_1 + 2y_2)x_3 \\
+    & \geq (x_1 + 2x_2 + 3x_3)y_1 + (2x_1 + x_2 + 2x_3)y_2 \\
+    & \geq 6y_1 + 4y_2.
+    \end{aligned}
     \]
 \end{frame}
 
@@ -521,8 +539,10 @@
     \textbf{Demostración.} Mientras \( x \) e \( y \) sean factibles para el primal y el dual, tenemos:
 
     \[
-    c^T x \leq y^T A x \quad (x \geq 0 \, \text{y} \, y^T A \geq c^T) \\
-    \leq y^T b \quad (Ax = b).
+    \begin{aligned}
+    c^T x & \leq y^T A x \quad (x \geq 0 \, \text{y} \, y^T A \geq c^T) \\
+    & \leq y^T b \quad (Ax = b).
+    \end{aligned}
     \]
 
     \textbf{Por lo tanto, se cumple la dualidad débil.}
@@ -652,10 +672,16 @@
     \begin{array}{lll}
     \text{max} & x_1 & \\
     \text{s.a.} & 2x_1 - x_2 \leq 4 & \\
-    & 2x_1 + x_2 \leq 8 & \quad \Leftrightarrow \quad \text{min} \quad 4y_1 + 8y_2 + 3y_3 \\
-    & x_2 \leq 3 & \text{s.a.} & 2y_1 + 2y_2 \geq 1 \\
-    & x_j \geq 0 \quad \forall j = 1, 2. & & -y_1 + y_2 + y_3 \geq 0 \\
-    & & & y_i \geq 0 \quad \forall i = 1, \ldots, 3.
+    & 2x_1 + x_2 \leq 8 & \\
+    & x_2 \leq 3 & \\
+    & x_j \geq 0 \quad \forall j = 1, 2. &
+    \end{array}
+    \quad \Leftrightarrow \quad
+    \begin{array}{lll}
+    \text{min} & 4y_1 + 8y_2 + 3y_3 & \\
+    \text{s.a.} & 2y_1 + 2y_2 \geq 1 & \\
+    & -y_1 + y_2 + y_3 \geq 0 & \\
+    & y_i \geq 0 \quad \forall i = 1, \ldots, 3. &
     \end{array}
     \]
 
@@ -751,9 +777,11 @@
     \textbf{Consideremos \( v \), las \textcolor{blue}{variables de holgura} del PL dual:}
 
     \[
-    \text{min} \quad y^T b \\
-    \text{s.a.} \quad y^T A - v^T = c^T \quad (2) \\
-    \quad v \geq 0.
+    \begin{aligned}
+    \text{min} \quad & y^T b \\
+    \text{s.a.} \quad & y^T A - v^T = c^T \quad (2) \\
+    & v \geq 0.
+    \end{aligned}
     \]
 
     \begin{block}{\textbf{Proposición 6 (Holgura Complementaria)}}
@@ -774,12 +802,19 @@
     \textbf{Consideremos los PL primal y dual que hemos mencionado:}
 
     \[
-    \begin{array}{lllll}
-    \text{max} & x_1 & & \text{min}& 4y_1 + 8y_2 + 3y_3\\
-    \text{s.a.}& 2x_1 - x_2 \leq 4 & & \text{s.a.}& 2y_1 + 2y_2 \geq 1\\
-    & 2x_1 + x_2 \leq 8 & \quad \Leftrightarrow  && -y_1 + y_2 + y_3 \geq 0 \\
-    & x_2 \leq 3 &  \\
-    & x_j \geq 0 \quad \forall j = 1, 2. & & & y_i \geq 0 \quad \forall i = 1, \ldots, 3. 
+    \begin{array}{lll}
+    \text{max} & x_1 & \\
+    \text{s.a.} & 2x_1 - x_2 \leq 4 & \\
+    & 2x_1 + x_2 \leq 8 & \\
+    & x_2 \leq 3 & \\
+    & x_j \geq 0 \quad \forall j = 1, 2. &
+    \end{array}
+    \quad \Leftrightarrow \quad
+    \begin{array}{lll}
+    \text{min} & 4y_1 + 8y_2 + 3y_3 & \\
+    \text{s.a.} & 2y_1 + 2y_2 \geq 1 & \\
+    & -y_1 + y_2 + y_3 \geq 0 & \\
+    & y_i \geq 0 \quad \forall i = 1, \ldots, 3. &
     \end{array}
     \]
 \end{frame}
@@ -861,4 +896,9 @@
     Hay muchos otros beneficios de tener dualidad. Veremos algunos más en este curso.
 \end{frame}
 
+\begin{frame}
+    \[y \left\lbrace\begin{cases} \frac{x^{2} \sin{\left(x y^{2} \right)}}{y^{2}} + \frac{2
+x \cos{\left(x y^{2} \right)}}{y^{4}} - \frac{2 \sin{\left(x y^{2} \right)}}{y^{
+6}} & \text{for}\: y \neq 0 \\\frac{x^{3}}{3} & \text{otherwise} \end{cases}\right.\]
+\end{frame}
 \end{document}
